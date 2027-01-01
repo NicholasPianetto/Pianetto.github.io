@@ -75,13 +75,71 @@
                             can be found for about $100.
                         </p>
 
-                        <img src="american-psycho-patrick-bateman.gif" alt="They all look like this" class="wrap-image">
+                        <img src="backup-mem-error.png" alt="They all look like this" class="wrap-image">
 
                         <p> Recently I found a listing on Facebook Marketplace for a Neo Geo MVS Slot-1 motherboard, but
                             the catch was that it was sold as broken, but was only $40. So I bought it.
-                            This board had battery damage and was reporting a backup memory error:
+                            This board had battery damage and was reporting a backup memory error.
                         </p>
-                        <img src="american-psycho-patrick-bateman.gif" alt="They all look like this" class="wrap-image">
+
+                        <img src="dodgy-wires.png" alt="They all look like this" class="wrap-image">
+                        <p> Before showing the PCB, I had to get the RGB video out to a display. Since I did not want to risk damaging one
+                            of my nicer RGB-capable CRTs,  I decided to use an Extron DVS 304 (video upscaler). I bought this years ago at Iowa State Surplus for this very
+                            reason. It worked well, I simply took the RGB, Composite Sync, Ground from the Neo Geo JAMMA output and soldered series 330ohm resistors (since the 
+                            Extron expects 1Vpp) and beacuse the signals are all 75ohm terminated this creates a voltage divider providing us 5V * (75/75+330) = .93Vpp which is 
+                            well within the range of the Extron's 1Vpp. The video looks crisp, but in the image above with the memory error, you may notice it looks very pink (the text should be white). I 
+                            did not fix this until very late in this repair but the green channel was dead, the VGA cable that I pulled from my box of cables had a break near the connector.
+                            If I had known this earlier I would have saved myself an hour or two of troubleshooting.
+                        </p>
+
+                        <img src="battery-corrosion.png" alt="They all look like this" class="wrap-image">
+
+
+                        <p>
+                        A very common issue
+                        with vintage motherboards with onboard RTC is that they use a VARTA battery
+                        to keep the time ciruitry powered on after mains power has been disconnected. Over time
+                        this battery leaks, and battery acid will corode the copper traces/planes/IC pins leading to
+                        problems seen here. I suspect that a /CS or /WE signal has been broken somewhere, rather
+                        than
+                        one of the SRAM chips being bad (although certainly possible).
+                        </p>
+
+                        <img src="soap-batth-pb.png" alt="They all look like this" class="wrap-image">
+
+                        <p> I neutralized all the battery acid with cleaning vinegar, gave the motherboard a bath with
+                            dish soap,
+                            and cleaned off any remaining residue with isopropyl alchohol.
+                            The motherboard came out just fine, and after everything was all dried I scraped away at the
+                            corroded
+                            traces to assess the damage. The majority of the lines you see here connect to the SNK NEO
+                            F0, a
+                            custom ASIC that handles the RTC as well as the dip swith settings used for putting the Neo
+                            Geo into
+                            various service modes. In this case the traces all went to the DIP switches at DSW1, with
+                            another
+                            trace that connected to the backup memory.
+                        </p>
+                        <img src="bodge-wires.png" alt="They all look like this" class="wrap-image">
+                        <p> After getting all the traces fixed I powered up the machine. The crytal oscillator part of
+                            the timing circuit was dead,
+                            and while the machine would pass the memory tests, the BIOS got hung up on boot because it
+                            required a working RTC as part
+                            of the systems tests. Most games do
+                            not use time (apparently some games use it for seeding for pseudo-random number generation),
+                            so I installed a UNIBIOS V4.0
+                            and had this test bypassed. Lo and behold, the glorious NEO GEO logo!
+                        </p>
+                        <img src="Neoogeo-boot.png" alt="They all look like this" class="wrap-image">
+                        <p> I've wanted a Neo Geo since middle school and now I finally have this one brought back to
+                            life (and, on a budget). Also, look how massive these cartridges are (CD-R for comparision)
+                        </p>
+                        <img src="cdr.png" alt="They all look like this" class="wrap-image">
+                        <p> Here are some shots of the Neo Geo playing KOF 97
+                        </p>
+                        <img src="kof97-fightt.png" alt="They all look like this" class="wrap-image">
+                        <img src="kof97-home.png" alt="They all look like this" class="wrap-image">
+
 
                     </div>
 
