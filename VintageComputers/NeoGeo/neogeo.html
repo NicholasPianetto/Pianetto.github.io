@@ -83,12 +83,19 @@
                         </p>
 
                         <img src="dodgy-wires.png" alt="They all look like this" class="wrap-image">
-                        <p> Before showing the PCB, I had to get the RGB video out to a display. Since I did not want to risk damaging one
-                            of my nicer RGB-capable CRTs,  I decided to use an Extron DVS 304 (video upscaler). I bought this years ago at Iowa State Surplus for this very
-                            reason. It worked well, I simply took the RGB, Composite Sync, Ground from the Neo Geo JAMMA output and soldered series 330ohm resistors to the RGB signals (since the 
-                            Extron expects 1Vpp, and sending 5V  might damage something). Beacuse the signals are all 75ohm terminated this creates a voltage divider providing us 5V * (75/75+330) = .93Vpp which is 
-                            well within the range of the Extron's 1Vpp. The video looks crisp, but in the image above with the memory error, you may notice it looks very pink (the text should be white). I 
-                            did not fix this until very late in this repair but the green channel was dead, the VGA cable that I pulled from my box of cables had a break near the connector.
+                        <p> Before showing the PCB, I had to get the RGB video out to a display. Since I did not want to
+                            risk damaging one
+                            of my nicer RGB-capable CRTs, I decided to use an Extron DVS 304 (video upscaler). I bought
+                            this years ago at Iowa State Surplus for this very
+                            reason. It worked well, I simply took the RGB, Composite Sync, Ground from the Neo Geo JAMMA
+                            output and soldered series 330ohm resistors to the RGB signals (since the
+                            Extron expects 1Vpp, and sending 5V might damage something). Beacuse the signals are all
+                            75ohm terminated this creates a voltage divider providing us 5V * (75/75+330) = .93Vpp which
+                            is
+                            well within the range of the Extron's 1Vpp. The video looks crisp, but in the image above
+                            with the memory error, you may notice it looks very pink (the text should be white). I
+                            did not fix this until very late in this repair but the green channel was dead, the VGA
+                            cable that I pulled from my box of cables had a break near the connector.
                             If I had known this earlier I would have saved myself an hour or two of troubleshooting.
                         </p>
 
@@ -96,13 +103,13 @@
 
 
                         <p>
-                        A very common issue
-                        with vintage motherboards with onboard RTC is that they use a VARTA battery
-                        to keep the time ciruitry powered on after mains power has been disconnected. Over time
-                        this battery leaks, and battery acid will corode the copper traces/planes/IC pins leading to
-                        problems seen here. I suspect that a /CS or /WE signal has been broken somewhere, rather
-                        than
-                        one of the SRAM chips being bad (although certainly possible).
+                            A very common issue
+                            with vintage motherboards with onboard RTC is that they use a VARTA battery
+                            to keep the time ciruitry powered on after mains power has been disconnected. Over time
+                            this battery leaks, and battery acid will corode the copper traces/planes/IC pins leading to
+                            problems seen here. I suspect that a /CS or /WE signal has been broken somewhere, rather
+                            than
+                            one of the SRAM chips being bad (although certainly possible).
                         </p>
 
                         <img src="soap-batth-pb.png" alt="They all look like this" class="wrap-image">
@@ -126,7 +133,9 @@
                             and while the machine would pass the memory tests, the BIOS got hung up on boot because it
                             required a working RTC as part
                             of the systems tests. Most games do
-                            not use time (apparently some games use it for seeding for pseudo-random number generation),
+                            not use time (apparently some games use it for seeding for pseudo-random number generation,
+                            but I do not think any MVS games use it for anything outside of time, and the AES does not
+                            even have a RTC),
                             so I installed a UNIBIOS V4.0
                             and had this test bypassed. Lo and behold, the glorious NEO GEO logo!
                         </p>
